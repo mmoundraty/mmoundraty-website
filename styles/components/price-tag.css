@@ -1,0 +1,28 @@
+/* A link shaped like a paper price tag. The left padding clears the string hole. */
+
+.price-tag {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 176px;
+  height: 66px;
+  padding: 0 14px 7px 40px;
+  background: url('../../assets/ui/price-tag.svg') center / 100% 100% no-repeat;
+  color: var(--color-ink);
+  font: 700 25px / 1 var(--font-title);
+  text-decoration: none;
+  transition: rotate 0.2s;
+}
+
+.price-tag:hover {
+  rotate: -3deg;
+}
+
+@media (width <= 480px) {
+  .price-tag {
+    width: 150px;
+    height: 58px;
+    padding: 0 12px 6px 34px;
+    font-size: 22px;
+  }
+}

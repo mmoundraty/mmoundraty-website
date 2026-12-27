@@ -1,0 +1,25 @@
+/* The paper slip that holds the skill checklist. */
+
+.order-slip {
+  --ink-box-fill: var(--color-paper);
+  --ink-box-edge: 30px;
+
+  padding: 38px clamp(20px, 3vw, 38px) 30px;
+  border-radius: 17px;
+  box-shadow: 9px 12px 0 rgb(110 66 26 / 30%);
+}
+
+.order-slip .clothespin {
+  top: -26px;
+}
+
+.order-slip__title {
+  margin-bottom: 8px;
+  font: 700 30px / 1.1 var(--font-title);
+}
+
+@media (width <= 480px) {
+  .order-slip {
+    padding-top: 34px;
+  }
+}

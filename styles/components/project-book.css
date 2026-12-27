@@ -1,0 +1,143 @@
+/*
+ * The cookbook that holds the projects. It has a tab for each project down the
+ * left side and an open project across two pages.
+ *
+ * Below 960px the tabs move to the top and the two pages become one column.
+ */
+
+.project-book {
+  --tabs-width: 102px;
+  --cover-edge: 72px;
+  --focus-color: var(--focus-color-on-light);
+
+  position: relative;
+  isolation: isolate;
+  margin-left: var(--tabs-width);
+  color: var(--color-ink);
+}
+
+.project-book__tabs {
+  position: absolute;
+  top: 46px;
+  right: 100%;
+  display: grid;
+  gap: 14px;
+  width: var(--tabs-width);
+}
+
+/* The padding matches how thick each side of the cover artwork is drawn. */
+.project-book__cover {
+  --cover-top: calc(var(--cover-edge) * 0.215);
+  --cover-side: calc(var(--cover-edge) * 0.37);
+  --cover-bottom: calc(var(--cover-edge) * 0.38);
+
+  position: relative;
+  z-index: 1;
+  padding: var(--cover-top) var(--cover-side) var(--cover-bottom);
+  border-radius: 16px;
+  box-shadow: 0 20px 26px -4px rgb(0 0 0 / 50%);
+}
+
+.project-book__cover::after {
+  position: absolute;
+  inset: 0;
+  border: 0 solid;
+  border-image: url('../../assets/ui/book-cover.webp') 216 / var(--cover-edge) stretch;
+  content: '';
+  pointer-events: none;
+}
+
+.project-book__pages {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 690px;
+  border-radius: 12px;
+  background: var(--color-page) url('../../assets/ui/paper-texture.webp');
+}
+
+/* The fold down the middle. */
+.project-book__pages::before {
+  position: absolute;
+  inset: 0 auto;
+  left: 50%;
+  width: 130px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(176 112 66 / 13%) 30%,
+    rgb(150 88 50 / 50%) 48.4%,
+    #8f5639 49.2% 50.8%,
+    rgb(150 88 50 / 50%) 51.6%,
+    rgb(176 112 66 / 13%) 70%,
+    transparent
+  );
+  content: '';
+  pointer-events: none;
+  translate: -50% 0;
+}
+
+.project-book__spine {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  width: 84px;
+  translate: -50% 0;
+}
+
+.project-book__spine--top {
+  top: calc(var(--cover-top) - 4px);
+}
+
+.project-book__spine--bottom {
+  bottom: calc(var(--cover-bottom) - 4px);
+  rotate: 180deg;
+}
+
+@media (width < 960px) {
+  .project-book {
+    --cover-edge: 50px;
+
+    margin-left: 0;
+  }
+
+  .project-book__tabs {
+    position: relative;
+    top: auto;
+    right: auto;
+    grid-template-columns: repeat(var(--tab-count), minmax(0, 1fr));
+    align-items: end;
+    gap: 6px;
+    width: auto;
+    margin: 0 16px;
+  }
+
+  .project-book__pages {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 26px 24px 22px;
+  }
+
+  .project-book__pages::before,
+  .project-book__spine {
+    display: none;
+  }
+}
+
+@media (width <= 480px) {
+  .project-book {
+    --cover-edge: 42px;
+
+    margin-inline: -6px;
+  }
+
+  .project-book__tabs {
+    gap: 4px;
+    margin: 0 12px;
+  }
+
+  .project-book__pages {
+    padding: 22px 14px 16px;
+  }
+}

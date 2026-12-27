@@ -1,0 +1,57 @@
+/*
+ * Loads every stylesheet. A later layer always wins over an earlier one, so a
+ * section can adjust a component without needing a stronger selector.
+ */
+
+@layer base, components, sections;
+
+@import url('./base/tokens.css') layer(base);
+@import url('./base/reset.css') layer(base);
+@import url('./base/typography.css') layer(base);
+@import url('./base/layout.css') layer(base);
+
+/* Building blocks used in several places */
+@import url('./components/ink-box.css') layer(components);
+@import url('./components/button.css') layer(components);
+@import url('./components/price-tag.css') layer(components);
+@import url('./components/clothespin.css') layer(components);
+@import url('./components/photo-frame.css') layer(components);
+@import url('./components/detail-list.css') layer(components);
+@import url('./components/slats.css') layer(components);
+
+/* Header */
+@import url('./components/site-nav.css') layer(components);
+@import url('./components/scroll-progress.css') layer(components);
+
+/* Hero */
+@import url('./components/shutter.css') layer(components);
+@import url('./components/door-sign.css') layer(components);
+
+/* Projects */
+@import url('./components/project-book.css') layer(components);
+@import url('./components/project-tab.css') layer(components);
+@import url('./components/project-intro.css') layer(components);
+@import url('./components/feature-list.css') layer(components);
+@import url('./components/picture-gallery.css') layer(components);
+@import url('./components/project-page.css') layer(components);
+
+/* Experience and about */
+@import url('./components/tickets.css') layer(components);
+@import url('./components/photo-strip.css') layer(components);
+
+/* Skills */
+@import url('./components/bento-box.css') layer(components);
+@import url('./components/order-slip.css') layer(components);
+@import url('./components/skill-checklist.css') layer(components);
+
+/* Footer */
+@import url('./components/footer-links.css') layer(components);
+
+/* Sections, from the top of the page to the bottom */
+@import url('./sections/header.css') layer(sections);
+@import url('./sections/hero.css') layer(sections);
+@import url('./sections/projects.css') layer(sections);
+@import url('./sections/experience.css') layer(sections);
+@import url('./sections/about.css') layer(sections);
+@import url('./sections/skills.css') layer(sections);
+@import url('./sections/footer.css') layer(sections);

@@ -1,0 +1,95 @@
+/* A strip of photos in the same paper frame as the portrait. */
+
+.photo-strip {
+  --ink-box-fill: var(--color-paper);
+  --ink-box-edge: 28px;
+  --focus-color: var(--focus-color-on-light);
+
+  margin-top: clamp(40px, 5vw, 64px);
+  padding: clamp(13px, 2vw, 20px) clamp(13px, 2vw, 20px) 6px;
+  border-radius: 16px;
+  box-shadow: 9px 12px 0 rgb(60 10 6 / 34%);
+  color: var(--color-ink);
+}
+
+.photo-strip__track {
+  position: relative;
+  display: flex;
+  gap: clamp(8px, 1vw, 14px);
+  overflow-x: auto;
+  border-radius: 7px;
+  cursor: grab;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  user-select: none;
+}
+
+.photo-strip__track:active {
+  cursor: grabbing;
+}
+
+.photo-strip__photo {
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: min(46vw, clamp(210px, 30vw, 320px));
+  border-radius: 7px;
+  background: var(--color-page);
+}
+
+.photo-strip__controls,
+.photo-strip__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-strip__controls {
+  margin-top: 3px;
+}
+
+.photo-strip__dot,
+.photo-strip__toggle {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 40px;
+  outline-offset: -2px;
+}
+
+.photo-strip__dot::before {
+  width: clamp(9px, 1.6vw, 13px);
+  aspect-ratio: 1;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  content: '';
+}
+
+.photo-strip__dot:hover::before {
+  background: var(--color-gold);
+}
+
+.photo-strip__dot[aria-pressed='true']::before {
+  background: var(--color-red);
+  scale: 1.25;
+}
+
+.photo-strip__toggle {
+  flex: 0 0 36px;
+  margin-left: 4px;
+}
+
+.photo-strip__toggle::before {
+  width: 12px;
+  height: 15px;
+  border-inline: 4px solid;
+  content: '';
+}
+
+.photo-strip__toggle--paused::before {
+  width: 0;
+  height: 0;
+  border-block: 8px solid transparent;
+  border-right: 0;
+  border-left: 13px solid;
+}

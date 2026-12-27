@@ -1,0 +1,8 @@
+/* A white photo border. Always used together with .ink-box. */
+
+.photo-frame {
+  --ink-box-fill: var(--color-paper);
+  --ink-box-edge: 24px;
+
+  padding: 11px;
+}

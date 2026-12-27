@@ -1,0 +1,132 @@
+/*
+ * The two pages of an open project: the intro and features on the left, the
+ * pictures and facts on the right.
+ *
+ * Below 960px both pages dissolve (`display: contents`) and `order` lines their
+ * parts up in one column: intro, pictures, features, facts.
+ */
+
+.project-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-page--left {
+  padding: 32px 50px 28px 28px;
+}
+
+.project-page--right {
+  padding: 32px 30px 28px 48px;
+}
+
+.project-page--turning {
+  animation: page-turn 0.3s ease-out;
+}
+
+@keyframes page-turn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+.project-media {
+  margin-bottom: 18px;
+}
+
+.project-diagram {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.project-facts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.project-facts__list {
+  gap: 15px;
+  margin-bottom: auto;
+}
+
+.project-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.project-links__button {
+  flex: 1;
+  min-height: 68px;
+  padding-inline: 14px;
+  font-size: 22px;
+}
+
+/* Two buttons side by side need smaller lettering, and the main one more room. */
+.project-links__button:not(:only-child) {
+  padding-inline: 8px;
+  font-size: 19.5px;
+}
+
+.project-links__button + .project-links__button {
+  flex: 0.8;
+}
+
+/* Only needed when the tabs are out of sight, at the top of a long column. */
+.project-next {
+  display: none;
+}
+
+@media (width < 960px) {
+  .project-page {
+    display: contents;
+  }
+
+  .project-intro {
+    order: 1;
+  }
+
+  .project-media {
+    order: 2;
+    margin: 10px 0 0;
+  }
+
+  .project-diagram {
+    margin-top: 0;
+  }
+
+  .feature-list {
+    order: 3;
+    margin: 22px 0 24px;
+  }
+
+  .project-facts {
+    order: 4;
+  }
+
+  .project-facts__list {
+    gap: 9px;
+  }
+
+  .project-next {
+    display: block;
+    min-height: 44px;
+    margin: 14px auto 0;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (width <= 480px) {
+  .project-links {
+    flex-direction: column;
+  }
+
+  .project-links__button:not(:only-child) {
+    flex: none;
+    min-height: 62px;
+    font-size: 21px;
+  }
+}

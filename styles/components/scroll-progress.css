@@ -1,0 +1,27 @@
+/* scroll-progress.js sets --progress, from 0 at the top of the page to 1 at the end. */
+
+.scroll-progress {
+  --onigiri-size: 36px;
+
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 12px;
+  border-block: 3px solid var(--color-ink);
+  background: #f6dcb8;
+}
+
+.scroll-progress__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-gold);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 0;
+}
+
+.scroll-progress__onigiri {
+  position: absolute;
+  top: -17px;
+  left: 0;
+  width: var(--onigiri-size);
+  transform: translateX(calc((100vw - var(--onigiri-size)) * var(--progress, 0)));
+}

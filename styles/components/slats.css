@@ -1,0 +1,93 @@
+/*
+ * The painted steel of a roller shutter, used by the hero and the footer.
+ * Both set --slat-height, the height of one fold in the metal.
+ */
+
+.slats {
+  position: relative;
+  background-image: linear-gradient(
+    #1b2523 0 7%,
+    #43594f 8%,
+    #75908b 13% 17%,
+    #66877f 22%,
+    #61817b 48%,
+    #4b635f 88%,
+    #40544f 93%,
+    #202b29 97%
+  );
+  color: var(--color-paint);
+}
+
+/* Shading over the paint, so the lettering looks like it follows the folds. */
+.slats::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: linear-gradient(
+    rgb(22 30 28 / 46%) 0 7%,
+    rgb(22 30 28 / 6%) 9%,
+    transparent 15% 55%,
+    rgb(22 30 28 / 14%) 90%,
+    rgb(22 30 28 / 38%) 97%
+  );
+  content: '';
+  pointer-events: none;
+}
+
+/* Three slats painted red. */
+.slats__band {
+  height: calc(var(--slat-height) * 3);
+  background-image: linear-gradient(
+    #4a1912 0 7%,
+    #963a2d 8%,
+    #b45c4f 13% 17%,
+    #ab4233 22%,
+    #a53f31 50%,
+    #8c3629 88%,
+    #7c2e23 93%,
+    #4a1912 97%
+  );
+}
+
+/* Each gradient above is one slat. Repeat it upward from the bottom edge. */
+.slats,
+.slats::after,
+.slats__band {
+  background-position: 0 100%;
+  background-size: 100% var(--slat-height);
+}
+
+/* The bar along the bottom edge, with a slot on either side. */
+.steel-rail {
+  --slot-inset: 26%;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: var(--steel);
+}
+
+.steel-rail::before,
+.steel-rail::after {
+  position: absolute;
+  top: 34%;
+  width: clamp(56px, 7cqw, 130px);
+  height: 34%;
+  border-radius: 5px;
+  background: #231d1b;
+  content: '';
+}
+
+.steel-rail::before {
+  left: var(--slot-inset);
+}
+
+.steel-rail::after {
+  right: var(--slot-inset);
+}
+
+@media (width < 760px) {
+  .steel-rail {
+    --slot-inset: 13%;
+  }
+}

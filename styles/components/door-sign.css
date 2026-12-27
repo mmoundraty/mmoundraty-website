@@ -1,0 +1,111 @@
+/*
+ * The wooden sign that hangs on the shutter. Sizes inside it are in cqw, a
+ * percentage of the sign's own width, so it scales as one piece.
+ */
+
+.door-sign {
+  position: absolute;
+  right: var(--shutter-padding);
+  bottom: calc(var(--slat-height) * 0.8);
+  z-index: 3;
+  width: var(--door-sign-width);
+  container-type: inline-size;
+  transform-origin: 50% 2%;
+  animation: door-sign-swing 2.6s ease-out 1.15s;
+}
+
+.door-sign:hover {
+  animation: door-sign-swing 2s ease-out;
+}
+
+@keyframes door-sign-swing {
+  0% {
+    rotate: 0deg;
+  }
+
+  18% {
+    rotate: -7deg;
+  }
+
+  42% {
+    rotate: 5deg;
+  }
+
+  64% {
+    rotate: -3deg;
+  }
+
+  82% {
+    rotate: 1.4deg;
+  }
+
+  100% {
+    rotate: 0deg;
+  }
+}
+
+/* Hangs a little crooked. */
+.door-sign__hanging {
+  color: #33211a;
+  text-align: center;
+  transform: rotate(2.6deg);
+  transform-origin: 50% 0;
+}
+
+.door-sign__rope {
+  display: block;
+  width: 100%;
+}
+
+.door-sign__rope path {
+  fill: none;
+  stroke: #e2d8bd;
+  stroke-width: 2.4;
+}
+
+.door-sign__rope circle {
+  fill: #c0bcae;
+}
+
+/* Four streaks of grain over light wood, with a shadow along the bottom. */
+.door-sign__board {
+  --grain: linear-gradient(rgb(146 96 52 / 48%) 0 0);
+
+  display: grid;
+  align-content: center;
+  gap: 2cqw;
+  height: 51cqw;
+  margin-top: -1px;
+  border-radius: 2.4cqw;
+  background:
+    linear-gradient(transparent 82%, rgb(90 58 22 / 32%)),
+    var(--grain) 0 14% / 100% 5% no-repeat,
+    var(--grain) 0 30% / 100% 4% no-repeat,
+    var(--grain) 0 53% / 100% 3% no-repeat,
+    var(--grain) 0 78% / 100% 3% no-repeat,
+    linear-gradient(#cca169, #b98f5c);
+  box-shadow: 2.6cqw 3.6cqw 0 rgb(18 20 18 / 42%);
+}
+
+.door-sign__japanese {
+  font: 900 18.5cqw / 1 var(--font-body);
+}
+
+.door-sign__english {
+  font: 800 max(13px, 10cqw) / 1.1 var(--font-body);
+}
+
+@media (width < 760px) and (height > 480px) {
+  .door-sign {
+    position: relative;
+    inset: auto;
+    margin: 14px auto 0;
+  }
+}
+
+@media (width < 760px), (height <= 480px) {
+  .door-sign__rope {
+    width: 58%;
+    margin-inline: auto;
+  }
+}

@@ -1,0 +1,68 @@
+/* Links to each section. On small screens they become a bar along the bottom. */
+
+.site-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 0 13px 0 9px;
+  border-radius: 12px;
+  font: 700 18px / 1 var(--font-title);
+  text-decoration: none;
+}
+
+.site-nav__link[aria-current] {
+  background: rgb(255 226 180 / 14%);
+}
+
+.site-nav__icon {
+  flex: none;
+  width: 38px;
+  transition:
+    rotate 0.2s,
+    scale 0.2s;
+}
+
+.site-nav__link:hover .site-nav__icon {
+  rotate: -8deg;
+  scale: 1.1;
+}
+
+@media (width < 900px) {
+  .site-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: var(--bottom-nav-height);
+    gap: 0;
+    padding: 5px max(6px, env(safe-area-inset-left)) calc(5px + env(safe-area-inset-bottom));
+    border-top: 3px solid #1f130d;
+    background: var(--dark-wood);
+  }
+
+  .site-nav__link {
+    flex-direction: column;
+    justify-content: center;
+    gap: 1px;
+    min-height: 0;
+    padding: 0;
+    font-size: 15px;
+  }
+
+  .site-nav__icon {
+    width: 36px;
+  }
+}
+
+@media (width <= 480px) {
+  .site-nav__link {
+    font-size: 14px;
+  }
+}

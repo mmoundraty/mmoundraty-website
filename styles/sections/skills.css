@@ -1,0 +1,65 @@
+/* A bamboo mat with green cloth edges. */
+
+.skills {
+  --focus-color: var(--focus-color-on-light);
+
+  position: relative;
+  padding-block: clamp(52px, 6vw, 84px) clamp(72px, 8vw, 110px);
+  border-block: 20px solid #2f5a41;
+  background:
+    /* shade under the ticket wall */
+    linear-gradient(rgb(70 34 12 / 42%), transparent 150px),
+    /* fine lines between the reeds */
+    repeating-linear-gradient(90deg, rgb(134 84 44 / 20%) 0 1.5px, transparent 1.5px 18px),
+    /* reeds in slightly different colors */
+    repeating-linear-gradient(
+        90deg,
+        rgb(255 243 208 / 20%) 0 54px,
+        transparent 54px 126px,
+        rgb(160 106 52 / 7%) 126px 180px
+      ),
+    #e6ca93;
+}
+
+/* The stitching above the lower edge. */
+.skills::before {
+  position: absolute;
+  inset: auto 0 26px;
+  height: 3px;
+  background: #5c8a51;
+  content: '';
+  opacity: 0.7;
+}
+
+.skills__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.skills__text {
+  max-width: 52ch;
+  margin-top: 12px;
+}
+
+.skills__text--strong {
+  font-weight: 800;
+}
+
+.skills__chopsticks {
+  width: 82%;
+  margin: 30px auto 0;
+  filter: drop-shadow(4px 8px 0 rgb(110 66 26 / 30%));
+}
+
+@media (width < 960px) {
+  .skills__layout {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .skills__chopsticks {
+    width: min(80%, 420px);
+  }
+}

@@ -1,0 +1,127 @@
+/*
+ * A bookmark tab. The side that touches the book has no outline, and the open
+ * tab takes the color of the page, so the two look like one piece of paper.
+ */
+
+.project-tab {
+  --tab-color: #e6a689;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3px;
+  width: calc(100% + 13px);
+  height: 120px;
+  padding: 4px 20px 10px 9px;
+  font: 800 15px / 1.12 var(--font-body);
+  text-align: center;
+}
+
+.project-tab:nth-child(4n + 2) {
+  --tab-color: #bbca98;
+}
+
+.project-tab:nth-child(4n + 3) {
+  --tab-color: #eec88c;
+}
+
+.project-tab:nth-child(4n) {
+  --tab-color: #b3c3c0;
+}
+
+.project-tab::before,
+.project-tab::after {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+}
+
+/* The paper, with a line of shade along the bottom. */
+.project-tab::before {
+  inset: 3.5px 0 3.5px 3.5px;
+  z-index: -1;
+  border-radius: 14px 0 0 14px;
+  background-color: var(--tab-color);
+  background-image: linear-gradient(rgb(91 42 30 / 17%) 0 0);
+  background-position: 16px calc(100% - 6px);
+  background-repeat: no-repeat;
+  background-size: 100% 5px;
+}
+
+.project-tab::after {
+  inset: 0;
+  border: 0 solid;
+  border-image: url('../../assets/ui/ink-frame-open-right.webp') 84 / 26px stretch;
+}
+
+.project-tab__sticker {
+  width: 58px;
+  transition:
+    rotate 0.2s,
+    scale 0.2s;
+}
+
+.project-tab:hover .project-tab__sticker {
+  rotate: -6deg;
+  scale: 1.08;
+}
+
+/* The open tab reaches further out, and over the edge of the cover. */
+.project-tab[aria-selected='true'] {
+  --tab-color: var(--color-page);
+
+  z-index: 2;
+  width: calc(100% + 41px);
+  margin-left: -12px;
+  padding-right: 47px;
+}
+
+@media (width < 960px) {
+  .project-tab {
+    width: auto;
+    height: 92px;
+    margin-bottom: -9px;
+    padding: 2px 4px 12px;
+  }
+
+  .project-tab::before {
+    inset: 3.5px 3.5px 0;
+    border-radius: 14px 14px 0 0;
+    background-image: none;
+  }
+
+  .project-tab::after {
+    border-image-source: url('../../assets/ui/ink-frame-open-bottom.webp');
+  }
+
+  .project-tab__sticker {
+    width: 52px;
+  }
+
+  .project-tab[aria-selected='true'] {
+    width: auto;
+    height: 107px;
+    margin: 0 0 -14px;
+    padding: 2px 4px 20px;
+  }
+}
+
+@media (width <= 480px) {
+  .project-tab {
+    height: 88px;
+    padding-inline: 2px;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+  }
+
+  .project-tab::after {
+    border-image-width: 22px;
+  }
+
+  .project-tab[aria-selected='true'] {
+    height: 100px;
+    margin-bottom: -12px;
+  }
+}

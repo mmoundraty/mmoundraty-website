@@ -1,0 +1,142 @@
+/* A red noren, the split curtain in the doorway of a Japanese shop. */
+
+.about {
+  /* One of the five panels, darker at both sides where the cloth folds away. */
+  --curtain-fold: linear-gradient(
+    90deg,
+    rgb(60 10 6 / 34%),
+    transparent 9% 30%,
+    rgb(255 190 160 / 9%) 52%,
+    transparent 74% 90%,
+    rgb(60 10 6 / 34%)
+  );
+
+  position: relative;
+  z-index: 2;
+  padding-block: var(--open-shutter-height) clamp(30px, 3vw, 48px);
+  scroll-margin-top: -14px;
+  background:
+    var(--curtain-fold) 0 0 / 20% 100%,
+    var(--color-red);
+  color: var(--color-cream);
+}
+
+/*
+ * The lower edge hangs over the next section and has a light hem. The polygon
+ * cuts four slits between the panels, each a thin triangle that opens downward.
+ */
+.about::after {
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: clamp(40px, 5vw, 66px);
+  background:
+    linear-gradient(transparent 76%, rgb(255 225 190 / 32%) 76% 80%, transparent 80%),
+    var(--curtain-fold) 0 0 / 20% 100%,
+    var(--color-red);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    80.5% 100%,
+    80% 0,
+    79.5% 100%,
+    60.5% 100%,
+    60% 0,
+    59.5% 100%,
+    40.5% 100%,
+    40% 0,
+    39.5% 100%,
+    20.5% 100%,
+    20% 0,
+    19.5% 100%,
+    0 100%
+  );
+  content: '';
+}
+
+.about__layout {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  padding-top: clamp(48px, 4vw, 60px);
+  align-items: center;
+  gap: clamp(32px, 6vw, 84px);
+}
+
+.about__photo {
+  position: relative;
+  width: min(100%, 380px);
+  margin-inline: auto;
+  color: var(--color-ink);
+  rotate: -2.2deg;
+}
+
+.about__photo-frame {
+  --ink-box-edge: 28px;
+
+  padding: 15px 15px 18px;
+  border-radius: 16px;
+  box-shadow: 9px 12px 0 rgb(60 10 6 / 34%);
+}
+
+.about__portrait {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.about__intro {
+  margin-bottom: 6px;
+}
+
+.about__role {
+  margin-top: 8px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.about__bio {
+  margin-top: 16px;
+}
+
+.about__bio p + p {
+  margin-top: 12px;
+}
+
+.about__facts {
+  gap: 11px;
+  margin-top: 24px;
+}
+
+.about__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (width < 760px) {
+  .about__layout {
+    grid-template-columns: 1fr;
+    gap: 54px;
+    padding-top: 32px;
+  }
+
+  .about__photo {
+    grid-row: 2;
+    width: min(90%, 340px);
+  }
+}
+
+@media (width <= 480px) {
+  .about__actions {
+    gap: 6px;
+  }
+
+  .about__button {
+    min-height: 54px;
+    padding: 0 15px 9px;
+    border-image-width: 21px 22px 25px;
+    font-size: 17px;
+  }
+}

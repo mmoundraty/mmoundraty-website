@@ -1,0 +1,71 @@
+/* The wooden beam that stays at the top of the screen. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding-top: env(safe-area-inset-top);
+  background: var(--dark-wood);
+  color: var(--color-cream);
+}
+
+/* The uneven padding lines the bar up with the lettering on the shutter below. */
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: var(--header-height);
+  padding: 0 max(24px, 6.9vw - 26px) 6px max(44px, 7.1vw);
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font: 700 21px / 1 var(--font-title);
+  text-decoration: none;
+}
+
+.site-header__logo {
+  width: 48px;
+}
+
+.site-header__button {
+  flex: none;
+  min-height: 50px;
+  padding: 0 20px 8px;
+  border-image-width: 20px 21px 24px;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+@media (width < 1080px) {
+  .site-header__bar {
+    padding-inline: 2vw;
+  }
+}
+
+@media (width < 900px) {
+  .site-header__bar {
+    gap: 10px;
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-left: max(12px, env(safe-area-inset-left));
+  }
+
+  .site-header__brand {
+    min-height: 44px;
+    font-size: 20px;
+  }
+
+  .site-header__logo {
+    flex: none;
+    width: 38px;
+  }
+
+  .site-header__button {
+    min-height: 46px;
+    padding: 0 16px 7px;
+    font-size: 16px;
+  }
+}

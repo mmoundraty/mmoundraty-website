@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mitchell Moundraty portfolio</title>
+    <meta
+      name="description"
+      content="Mitchell Moundraty, computer science student at UC San Diego. Games, AI and web projects."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#3d251a" />
+    <link rel="icon" href="assets/stickers/onigiri.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,300..700&family=Fuzzy+Bubbles:wght@400;700&family=M+PLUS+Rounded+1c:wght@500;800;900&family=Marhey:wght@700&display=swap"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+
+    <!-- "render" holds the first paint until the content is in place, so nothing jumps. -->
+    <script type="module" src="src/main.js" blocking="render"></script>
+  </head>
+
+  <!--
+    The structure of the page. The words come from the content folder:
+      data-text="name"    shows profile.name
+      data-link="resume"  points to profile.links.resume
+    What you see here for those is only a placeholder until the script runs.
+  -->
+  <body>
+    <a class="skip-link" href="#work">Skip to my work</a>
+
+    <!-- A wooden beam. On small screens its links drop to the bottom edge. -->
+    <header class="site-header">
+      <div class="site-header__bar">
+        <a class="site-header__brand" href="#top" aria-label="Back to the top">
+          <img
+            class="site-header__logo"
+            src="assets/stickers/shop.svg"
+            alt=""
+            width="80"
+            height="80"
+          />
+          <span class="site-header__name" data-text="name">Mitchell Moundraty</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+          <a class="site-nav__link" href="#about">
+            <img
+              class="site-nav__icon"
+              src="assets/stickers/chef-hat.svg"
+              alt=""
+              width="80"
+              height="80"
+            />
+            About
+          </a>
+          <a class="site-nav__link" href="#work">
+            <img
+              class="site-nav__icon"
+              src="assets/stickers/cookbook.svg"
+              alt=""
+              width="80"
+              height="80"
+            />
+            Work
+          </a>
+          <a class="site-nav__link" href="#experience">
+            <img
+              class="site-nav__icon"
+              src="assets/stickers/clipboard.svg"
+              alt=""
+              width="80"
+              height="80"
+            />
+            Experience
+          </a>
+          <a class="site-nav__link" href="#skills">
+            <img
+              class="site-nav__icon"
+              src="assets/stickers/bento.svg"
+              alt=""
+              width="80"
+              height="80"
+            />
+            Skills
+          </a>
+        </nav>
+
+        <a class="site-header__button button" href="#contact">Contact</a>
+      </div>
+
+      <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__fill"></div>
+        <img class="scroll-progress__onigiri" src="assets/stickers/onigiri.svg" alt="" />
+      </div>
+    </header>
+
+    <!-- The painted shutter rolls up to reveal the About section. -->
+    <div class="hero">
+      <div class="shutter">
+        <div class="shutter__surface slats">
+          <div class="shutter__painting">
+            <div class="shutter__name-area">
+              <p class="shutter__name">Mitchell Moundraty</p>
+            </div>
+
+            <div class="shutter__band slats__band">
+              <p class="shutter__role" data-text="role">Software Engineer</p>
+              <p class="shutter__details">
+                <span data-text="school">Computer science at UC San Diego</span>
+                <span class="shutter__tagline" lang="ja" data-text="tagline">
+                  ゲームとソフトの工房
+                </span>
+              </p>
+            </div>
+
+            <div class="door-sign">
+              <div class="door-sign__hanging">
+                <svg class="door-sign__rope" viewBox="0 0 100 25" aria-hidden="true">
+                  <path d="M15 26 50 5l35 21" />
+                  <circle cx="50" cy="5" r="3.9" />
+                </svg>
+                <p class="door-sign__board"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="shutter__rail steel-rail">
+          <button
+            class="shutter__handle"
+            type="button"
+            aria-label="Roll the shutter up"
+            aria-expanded="false"
+          >
+            <span class="shutter__handle-label">Pull down</span>
+          </button>
+        </div>
+        <div class="hero__post hero__post--left"></div>
+        <div class="hero__post hero__post--right"></div>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- Behind the red curtain. The words come from content/profile.js. -->
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about__layout container">
+          <figure class="about__photo">
+            <img class="clothespin" src="assets/ui/clothespin.svg" alt="" />
+            <div class="about__photo-frame photo-frame ink-box">
+              <img
+                class="about__portrait"
+                src="assets/about/mitchell-avatar.jpg"
+                width="1128"
+                height="1128"
+                alt="A drawing of Mitchell's Roblox character smiling in a black and red cap, with an iced drink in one hand and a taco in the other."
+              />
+            </div>
+          </figure>
+
+          <div>
+            <p class="about__intro handwritten">About Me</p>
+            <h1 class="section-title" id="about-title" data-text="name">Mitchell Moundraty</h1>
+            <p class="about__role" data-text="role">Software Engineer</p>
+            <div class="about__bio"></div>
+            <dl class="about__facts detail-list detail-list--on-red"></dl>
+            <div class="about__actions">
+              <a class="about__button button" href="#work">See my work</a>
+              <a
+                class="about__button button button--cream"
+                data-link="resume"
+                href="assets/mitchell-moundraty-resume.pdf"
+                target="_blank"
+                rel="noopener"
+                >My resume</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="photo-strip ink-box" role="group" aria-label="Photos of Mitchell and friends">
+            <div class="photo-strip__track" tabindex="0" role="group" aria-label="Photos"></div>
+            <div class="photo-strip__controls">
+              <div class="photo-strip__dots"></div>
+              <button
+                class="photo-strip__toggle"
+                type="button"
+                aria-label="Pause slideshow"
+              ></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The cookbook. Its tabs and pages come from content/projects. -->
+      <section class="projects" id="work" aria-labelledby="projects-title">
+        <img
+          class="projects__lamp projects__lamp--left"
+          src="assets/kitchen/lamp.svg"
+          alt=""
+          width="200"
+          height="240"
+        />
+        <img
+          class="projects__lamp projects__lamp--right"
+          src="assets/kitchen/lamp.svg"
+          alt=""
+          width="200"
+          height="240"
+        />
+
+        <div class="container">
+          <div class="projects__header">
+            <h2 class="section-title" id="projects-title">My work</h2>
+            <p class="projects__hint handwritten">Pick a tab to open a project.</p>
+            <a
+              class="projects__github price-tag"
+              data-link="github"
+              href="https://github.com/mmoundraty"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            >
+          </div>
+
+          <div class="project-book">
+            <div class="project-book__tabs" role="tablist" aria-label="Projects"></div>
+            <div class="project-book__cover">
+              <div class="project-book__pages" id="project-pages" role="tabpanel"></div>
+              <img
+                class="project-book__spine project-book__spine--top"
+                src="assets/ui/book-spine.svg"
+                alt=""
+              />
+              <img
+                class="project-book__spine project-book__spine--bottom"
+                src="assets/ui/book-spine.svg"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order tickets on a rail, from content/jobs.js. -->
+      <section class="experience" id="experience" aria-labelledby="experience-title">
+        <div class="experience__header container">
+          <h2 class="section-title" id="experience-title">Experience</h2>
+          <a
+            class="price-tag"
+            data-link="resume"
+            href="assets/mitchell-moundraty-resume.pdf"
+            target="_blank"
+            rel="noopener"
+            >Resume</a
+          >
+        </div>
+        <div class="experience__rail"></div>
+        <ul class="ticket-list container"></ul>
+      </section>
+
+      <!-- A bento box of skills, beside a slip that lists what is in it. -->
+      <section class="skills" id="skills" aria-labelledby="skills-title">
+        <div class="skills__layout container">
+          <div>
+            <h2 class="section-title" id="skills-title">My skills</h2>
+            <p class="skills__text">
+              Every compartment is packed. Tap one to take it out or put it back.
+            </p>
+            <div class="bento-box" aria-hidden="true"></div>
+            <img
+              class="skills__chopsticks"
+              src="assets/ui/chopsticks.svg"
+              alt=""
+              width="420"
+              height="60"
+            />
+            <p class="skills__text skills__text--strong" id="contact">
+              Want to get in touch?
+              <a data-link="email" data-text="email" href="mailto:mmoundraty@ucsd.edu"
+                >mmoundraty@ucsd.edu</a
+              >
+            </p>
+          </div>
+
+          <div class="order-slip ink-box">
+            <img class="clothespin" src="assets/ui/clothespin.svg" alt="" />
+
+            <h3 class="order-slip__title">In the box</h3>
+            <div class="skill-checklist"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- The shutter comes back down. -->
+    <footer class="site-footer">
+      <div class="site-footer__shutter slats">
+        <p class="site-footer__farewell">Come back soon</p>
+        <div class="site-footer__band slats__band">
+          <p class="site-footer__japanese" lang="ja">またのご来店をお待ちしております</p>
+        </div>
+        <div class="footer-links"></div>
+      </div>
+      <div class="site-footer__rail steel-rail"></div>
+      <p class="site-footer__legal">
+        © <span id="current-year">2026</span> <span data-text="name">Mitchell Moundraty</span>
+      </p>
+    </footer>
+  </body>
+</html>

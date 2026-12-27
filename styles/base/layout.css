@@ -1,0 +1,22 @@
+/* Keeps content in a centered column, clear of phone notches. */
+.container {
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding-right: max(var(--page-gutter), env(safe-area-inset-right));
+  padding-left: max(var(--page-gutter), env(safe-area-inset-left));
+}
+
+/* Hidden above the screen until someone reaches it with the Tab key. */
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 12px;
+  z-index: 99;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--color-paper);
+}
+
+.skip-link:focus {
+  top: 12px;
+}

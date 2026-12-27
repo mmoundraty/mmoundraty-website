@@ -1,0 +1,35 @@
+/*
+ * A box with a hand-inked outline. The fill sits just inside the wobbly line,
+ * so its color never shows on the outside.
+ *
+ *   --ink-box-fill  background color
+ *   --ink-box-edge  size of the outline artwork. A larger edge draws a bolder line.
+ */
+
+.ink-box {
+  --ink-box-fill: var(--color-page);
+  --ink-box-edge: 26px;
+
+  position: relative;
+  isolation: isolate;
+}
+
+.ink-box::before,
+.ink-box::after {
+  position: absolute;
+  content: '';
+  pointer-events: none;
+}
+
+.ink-box::before {
+  inset: calc(var(--ink-box-edge) * 0.135);
+  z-index: -1;
+  border-radius: calc(var(--ink-box-edge) * 0.55);
+  background: var(--ink-box-fill);
+}
+
+.ink-box::after {
+  inset: 0;
+  border: 0 solid;
+  border-image: url('../../assets/ui/ink-frame.webp') 84 / var(--ink-box-edge) stretch;
+}

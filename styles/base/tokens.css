@@ -1,0 +1,63 @@
+/* Colors, fonts and measurements shared by the whole site. */
+
+:root {
+  color-scheme: light;
+
+  /* Paper and ink */
+  --color-ink: #5b2a1e;
+  --color-ink-soft: #7d4a3a;
+  --color-page: #fff0d8;
+  --color-paper: #fffaf0;
+  --color-dashed-line: #e3cba8;
+
+  /* The shop */
+  --color-wall: #191d38;
+  --color-paint: #f0e6cf;
+  --color-cream: #fdf1dc;
+  --color-red: #a83f31;
+  --color-gold: #eab04f;
+
+  /* Materials */
+  --dark-wood: linear-gradient(
+    #372117,
+    #3d251a 24%,
+    #43291d 48%,
+    #492c1f 76%,
+    #331f16 91%,
+    #1f130d
+  );
+  --steel: linear-gradient(#8a8d87 0 2px, #666a65 3px, #565a56 45%, #414341);
+
+  /* Fonts, matched to the ones in the game */
+  --font-title: 'Marhey', 'Trebuchet MS', sans-serif;
+  --font-body: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+  --font-handwriting: 'Fuzzy Bubbles', 'Comic Sans MS', cursive;
+  --font-shutter: 'Fredoka', 'Arial Rounded MT Bold', sans-serif;
+
+  /* Layout */
+  --header-height: 72px;
+  --bottom-nav-height: 0px;
+  --rail-height: 44px;
+  --shutter-slat-height: clamp(26px, 4.5dvh, 46px);
+  --visible-slats: calc(2 * var(--shutter-slat-height));
+  --open-shutter-height: calc(var(--rail-height) + var(--visible-slats));
+  --page-gutter: max(16px, 4vw);
+
+  /* Keyboard focus. Light areas switch --focus-color to the darker blue. */
+  --focus-color: #ffd27a;
+  --focus-color-on-light: #1f5fa8;
+}
+
+@media (width < 900px) {
+  :root {
+    --header-height: 58px;
+    --bottom-nav-height: calc(73px + env(safe-area-inset-bottom));
+    --visible-slats: var(--shutter-slat-height);
+  }
+}
+
+@media (width < 760px) {
+  :root {
+    --shutter-slat-height: clamp(30px, 5dvh, 44px);
+  }
+}

@@ -1,0 +1,96 @@
+/* Order tickets, one for each job, hanging side by side. */
+
+.ticket-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: clamp(22px, 2.8vw, 40px);
+  padding-top: 28px;
+}
+
+.ticket {
+  --ink-box-fill: var(--color-paper);
+
+  padding: 36px 26px 30px;
+  border-radius: 15px;
+  box-shadow: 8px 11px 0 rgb(22 9 4 / 42%);
+  color: var(--color-ink);
+}
+
+/* Nothing hangs perfectly straight. */
+.ticket:nth-child(3n + 1) {
+  rotate: -1.1deg;
+}
+
+.ticket:nth-child(3n + 2) {
+  rotate: 0.7deg;
+}
+
+.ticket:nth-child(3n) {
+  rotate: -0.5deg;
+}
+
+.ticket .clothespin {
+  top: -40px;
+}
+
+/* The red "Now" badge on a current job. */
+.ticket__badge {
+  position: absolute;
+  top: -18px;
+  right: -10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  background: url('../../assets/ui/red-badge.svg') center / contain no-repeat;
+  color: #fff;
+  font: 700 19px / 1 var(--font-title);
+  rotate: 9deg;
+}
+
+.ticket__dates {
+  color: var(--color-ink-soft);
+  font-weight: 800;
+}
+
+.ticket__role {
+  margin-top: 3px;
+  font: 700 27px / 1.14 var(--font-title);
+  text-wrap: balance;
+}
+
+.ticket__place {
+  margin-top: 7px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.ticket__highlight {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 2px dashed var(--color-dashed-line);
+  line-height: 1.5;
+}
+
+@media (width < 900px) {
+  .ticket-list {
+    grid-template-columns: 1fr;
+    gap: 46px;
+    width: min(100%, 640px);
+  }
+}
+
+@media (width <= 480px) {
+  .ticket {
+    padding-inline: 22px;
+  }
+
+  .ticket__badge {
+    right: -4px;
+    width: 60px;
+    height: 60px;
+    font-size: 17px;
+  }
+}

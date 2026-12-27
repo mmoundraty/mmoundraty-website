@@ -1,0 +1,56 @@
+/* The shutter comes back down at the end of the page. */
+
+.site-footer {
+  --slat-height: 42px;
+
+  position: relative;
+  text-align: center;
+}
+
+.site-footer__shutter {
+  padding-top: calc(var(--slat-height) * 1.5);
+}
+
+/* Shade from the section above. */
+.site-footer__shutter::before {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 70px;
+  background: linear-gradient(rgb(12 18 17 / 60%), transparent);
+  content: '';
+}
+
+.site-footer__farewell {
+  font: 700 clamp(38px, 8.3vw, 118px) / calc(var(--slat-height) * 3) var(--font-shutter);
+  font-stretch: 106%;
+}
+
+.site-footer__band {
+  display: grid;
+  place-items: center;
+  margin-top: calc(var(--slat-height) * 0.5);
+}
+
+.site-footer__japanese {
+  font: 800 clamp(17px, 2.4vw, 30px) / 1.2 var(--font-body);
+  letter-spacing: 0.05em;
+}
+
+.site-footer__rail {
+  height: 44px;
+}
+
+.site-footer__legal {
+  padding: 18px var(--page-gutter) calc(18px + env(safe-area-inset-bottom));
+  background: #241d1a;
+  color: #d9c9b0;
+  font-size: 15px;
+}
+
+/* Clears the bar of links along the bottom of small screens. */
+@media (width < 900px) {
+  .site-footer__legal {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+}

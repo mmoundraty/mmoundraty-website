@@ -1,0 +1,60 @@
+/*
+ * Rows of "label ..... value", like the stats in the game's cookbook.
+ *
+ *   --detail-label-width  most of the row a label may take before it wraps
+ *   --detail-value-color
+ *   --detail-dot-color
+ */
+
+.detail-list {
+  --detail-label-width: 52%;
+  --detail-value-color: var(--color-ink-soft);
+  --detail-dot-color: #c39b83;
+
+  display: grid;
+  gap: 9px;
+}
+
+.detail-list--on-red {
+  --detail-value-color: var(--color-cream);
+  --detail-dot-color: #e7b39c;
+}
+
+.detail-list__row {
+  display: grid;
+  grid-template-columns: fit-content(var(--detail-label-width)) minmax(36px, 1fr) auto;
+  align-items: baseline;
+}
+
+/* The dotted line. `order` places it between the label and the value. */
+.detail-list__row::before {
+  order: 1;
+  height: 6px;
+  margin: 0 9px;
+  background-image: radial-gradient(circle, var(--detail-dot-color) 2.1px, transparent 2.7px);
+  background-position: 0 50%;
+  background-repeat: round;
+  background-size: 11px 6px;
+  content: '';
+}
+
+/* `min-width: auto` keeps both sides at least as wide as their longest word. */
+.detail-list__label,
+.detail-list__value {
+  min-width: auto;
+  font-weight: 800;
+}
+
+.detail-list__value {
+  order: 2;
+  color: var(--detail-value-color);
+  text-align: right;
+}
+
+@media (width <= 480px) {
+  .detail-list {
+    --detail-label-width: 46%;
+
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,184 @@
+/* The painted shutter and its steel handle. */
+
+.shutter {
+  --slat-height: var(--shutter-slat-height);
+  --shutter-padding: 7.4cqw;
+  --door-sign-width: min(21cqw, 46cqh);
+
+  position: relative;
+  height: 100%;
+}
+
+.shutter__surface {
+  display: grid;
+  align-items: center;
+  height: calc(100% - var(--rail-height));
+  padding-bottom: var(--visible-slats);
+}
+
+.shutter__surface,
+.shutter__surface::after {
+  background-position: 0 var(--stripe-top, 0);
+}
+
+.shutter__painting {
+  position: relative;
+}
+
+/* Leaves room on the right for the door sign. */
+.shutter__name-area {
+  position: relative;
+  padding-right: calc(var(--shutter-padding) + var(--door-sign-width) + 3cqw);
+  padding-left: var(--shutter-padding);
+}
+
+/* painted-name.js replaces the font size and line height to fill the space. */
+.shutter__name {
+  padding-bottom: calc(var(--slat-height) * 0.42);
+  font: 700 clamp(56px, 9cqw, 170px) / 0.94 var(--font-shutter);
+  font-stretch: 106%;
+}
+
+.shutter__name-line,
+.shutter__name-probe {
+  display: block;
+  letter-spacing: 0.004em;
+  white-space: nowrap;
+}
+
+.shutter__name-probe {
+  position: absolute;
+  visibility: hidden;
+}
+
+.shutter__band {
+  display: grid;
+  grid-template-rows: 2fr 1fr;
+  padding-inline: var(--shutter-padding);
+}
+
+.shutter__role {
+  align-self: end;
+  font: 900 clamp(25px, 3.2cqw, 44px) / calc(var(--slat-height) * 1.55) var(--font-body);
+}
+
+.shutter__details {
+  display: flex;
+  align-self: center;
+  gap: 1.6em;
+  font: 800 clamp(15px, 1.55cqw, 22px) / 1 var(--font-body);
+}
+
+.shutter__tagline {
+  letter-spacing: 0.06em;
+}
+
+.shutter__rail {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--rail-height);
+  box-shadow: 0 12px 18px rgb(60 10 6 / 38%);
+}
+
+.shutter__handle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: var(--rail-height);
+  padding: 0 10px;
+  color: #f4ecda;
+  cursor: grab;
+  font: 800 15px / 1 var(--font-body);
+  outline-offset: -4px;
+  touch-action: none;
+  user-select: none;
+}
+
+.shutter__handle:active {
+  cursor: grabbing;
+}
+
+/* The bottom slats are part of the same grab area as the steel rail. */
+.shutter__handle::after {
+  position: absolute;
+  inset: calc(-1 * var(--visible-slats)) 0 0;
+  content: '';
+}
+
+/* The round lock with a keyhole. */
+.shutter__handle::before {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background:
+    linear-gradient(#231d1b, #231d1b) center / 5px 12px no-repeat,
+    #b9b4a0;
+  content: '';
+}
+
+.shutter__handle-label {
+  display: none;
+}
+
+.shutter__handle[aria-expanded='true'] .shutter__handle-label {
+  display: block;
+}
+
+@media (width < 760px) {
+  .shutter {
+    --shutter-padding: max(20px, 5.6cqw);
+    --door-sign-width: min(34cqw, var(--slat-height) * 3.5);
+  }
+
+  /* The sign hangs below the stripe, so the name can use the full width. */
+  .shutter__name-area {
+    padding-right: var(--shutter-padding);
+  }
+
+  .shutter__role {
+    font-size: min(5.7cqw, calc(var(--slat-height) * 0.8));
+    line-height: var(--slat-height);
+  }
+
+  .shutter__details {
+    font-size: clamp(14.5px, 4.1cqw, 20px);
+  }
+
+  .shutter__tagline {
+    display: none;
+  }
+}
+
+/* On short screens the sign stays alongside the lettering. */
+@media (height <= 480px) {
+  .shutter {
+    --door-sign-width: 110px;
+  }
+
+  .shutter__name-area,
+  .shutter__band {
+    padding-right: calc(var(--shutter-padding) + var(--door-sign-width) + 3cqw);
+  }
+
+  .shutter__band {
+    grid-template-rows: 1fr 1fr;
+    height: calc(2 * var(--slat-height));
+  }
+
+  .shutter__role {
+    font-size: 18px;
+    line-height: var(--slat-height);
+  }
+
+  .shutter__details {
+    font-size: 14px;
+  }
+
+  .shutter__tagline {
+    display: none;
+  }
+}

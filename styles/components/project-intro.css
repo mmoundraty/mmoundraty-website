@@ -1,0 +1,35 @@
+/* The drawing, name and summary at the top of a project. */
+
+.project-intro {
+  --intro-icon-size: 118px;
+
+  display: grid;
+  grid-template-columns: var(--intro-icon-size) 1fr;
+  align-items: center;
+  column-gap: 18px;
+}
+
+.project-intro__icon {
+  grid-row: 1 / 3;
+  width: var(--intro-icon-size);
+}
+
+.project-intro__name {
+  align-self: end;
+  font: 700 clamp(29px, 2.9vw, 38px) / 1.1 var(--font-title);
+}
+
+.project-intro__summary {
+  align-self: start;
+  margin-top: 5px;
+  color: var(--color-ink-soft);
+  font-size: 18px;
+}
+
+@media (width <= 480px) {
+  .project-intro {
+    --intro-icon-size: 86px;
+
+    column-gap: 14px;
+  }
+}

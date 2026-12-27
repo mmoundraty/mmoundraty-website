@@ -1,0 +1,60 @@
+/* Stickers with outlined lettering, like the buttons on the game's HUD. */
+
+.footer-links {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px clamp(10px, 3vw, 38px);
+  min-height: calc(var(--slat-height) * 5);
+  padding: 24px var(--page-gutter);
+}
+
+.footer-link {
+  /* Twelve hard shadows in a circle draw the outline around each letter. */
+  --text-outline:
+    3px 0 var(--color-ink), 2.6px 1.5px var(--color-ink), 1.5px 2.6px var(--color-ink),
+    0 3px var(--color-ink), -1.5px 2.6px var(--color-ink), -2.6px 1.5px var(--color-ink),
+    -3px 0 var(--color-ink), -2.6px -1.5px var(--color-ink), -1.5px -2.6px var(--color-ink),
+    0 -3px var(--color-ink), 1.5px -2.6px var(--color-ink), 2.6px -1.5px var(--color-ink);
+
+  display: grid;
+  justify-items: center;
+  min-width: 112px;
+  color: var(--color-paper);
+  font: 700 18px / 1.15 var(--font-title);
+  text-decoration: none;
+  text-shadow: var(--text-outline);
+  white-space: nowrap;
+}
+
+.footer-link__sticker {
+  width: 78px;
+  margin-bottom: -8px;
+  transition:
+    rotate 0.2s,
+    scale 0.2s;
+}
+
+.footer-link:hover .footer-link__sticker {
+  rotate: -6deg;
+  scale: 1.08;
+}
+
+/* Stays in front of the sticker while it tilts. */
+.footer-link__label {
+  position: relative;
+}
+
+@media (width <= 480px) {
+  .footer-link {
+    flex: 0 0 42%;
+    font-size: 17px;
+  }
+
+  .footer-link__sticker {
+    width: 70px;
+  }
+}
