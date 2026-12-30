@@ -1,65 +1,33 @@
-/* A red noren, the split curtain in the doorway of a Japanese shop. */
+/*
+ * The kitchen behind the shutter, painted in four pieces: the wall and its beam,
+ * a lamp and shelf on each side, and the counter along the bottom.
+ */
 
 .about {
-  /* One of the five panels, darker at both sides where the cloth folds away. */
-  --curtain-fold: linear-gradient(
-    90deg,
-    rgb(60 10 6 / 34%),
-    transparent 9% 30%,
-    rgb(255 190 160 / 9%) 52%,
-    transparent 74% 90%,
-    rgb(60 10 6 / 34%)
-  );
+  --kitchen-width: max(1920px, 100vw);
+  --shelf-inset: max(-150px, 50vw - 900px);
 
   position: relative;
   z-index: 2;
-  padding-block: var(--open-shutter-height) clamp(30px, 3vw, 48px);
+  padding-block: var(--open-shutter-height) calc(var(--kitchen-width) * 0.137);
   scroll-margin-top: -14px;
   background:
-    var(--curtain-fold) 0 0 / 20% 100%,
-    var(--color-red);
-  color: var(--color-cream);
-}
-
-/*
- * The lower edge hangs over the next section and has a light hem. The polygon
- * cuts four slits between the panels, each a thin triangle that opens downward.
- */
-.about::after {
-  position: absolute;
-  inset: calc(100% - 1px) 0 auto;
-  height: clamp(40px, 5vw, 66px);
-  background:
-    linear-gradient(transparent 76%, rgb(255 225 190 / 32%) 76% 80%, transparent 80%),
-    var(--curtain-fold) 0 0 / 20% 100%,
-    var(--color-red);
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 100%,
-    80.5% 100%,
-    80% 0,
-    79.5% 100%,
-    60.5% 100%,
-    60% 0,
-    59.5% 100%,
-    40.5% 100%,
-    40% 0,
-    39.5% 100%,
-    20.5% 100%,
-    20% 0,
-    19.5% 100%,
-    0 100%
-  );
-  content: '';
+    url('../../assets/kitchen/painted-shelf-left.webp') left var(--shelf-inset) top
+      var(--open-shutter-height) / 480px auto no-repeat,
+    url('../../assets/kitchen/painted-shelf-right.webp') right var(--shelf-inset) top
+      var(--open-shutter-height) / 480px auto no-repeat,
+    url('../../assets/kitchen/painted-counter.webp') 50% 100% / var(--kitchen-width) auto no-repeat,
+    url('../../assets/kitchen/painted-wall.webp') 50% var(--open-shutter-height) /
+      var(--kitchen-width) auto no-repeat,
+    #cda874;
 }
 
 .about__layout {
   display: grid;
   grid-template-columns: 4fr 6fr;
-  padding-top: clamp(48px, 4vw, 60px);
+  padding-top: clamp(88px, 7.6vw, 108px);
   align-items: center;
-  gap: clamp(32px, 6vw, 84px);
+  gap: clamp(32px, 5vw, 64px);
 }
 
 .about__photo {
@@ -75,7 +43,7 @@
 
   padding: 15px 15px 18px;
   border-radius: 16px;
-  box-shadow: 9px 12px 0 rgb(60 10 6 / 34%);
+  box-shadow: 9px 12px 0 rgb(91 42 30 / 28%);
 }
 
 .about__portrait {
@@ -83,6 +51,18 @@
   aspect-ratio: 1;
   border-radius: 6px;
   object-fit: cover;
+}
+
+/* Dark ink on paper, so the text stays easy to read. */
+.about__card {
+  --ink-box-fill: var(--color-paper);
+  --ink-box-edge: 30px;
+  --focus-color: var(--focus-color-on-light);
+
+  padding: clamp(24px, 3vw, 38px) clamp(20px, 2.6vw, 36px) clamp(24px, 2.8vw, 34px);
+  border-radius: 17px;
+  box-shadow: 9px 12px 0 rgb(91 42 30 / 28%);
+  color: var(--color-ink);
 }
 
 .about__intro {
@@ -115,11 +95,29 @@
   margin-top: 24px;
 }
 
+/* The lamps and shelves need open wall beside the card. */
+@media (width < 1080px) {
+  .about {
+    --shelf-inset: -480px;
+  }
+}
+
+@media (width < 960px) {
+  .about__button {
+    padding-inline: 14px;
+    font-size: 19px;
+  }
+}
+
 @media (width < 760px) {
+  .about {
+    --kitchen-width: 1340px;
+  }
+
   .about__layout {
     grid-template-columns: 1fr;
     gap: 54px;
-    padding-top: 32px;
+    padding-top: 72px;
   }
 
   .about__photo {
@@ -129,14 +127,19 @@
 }
 
 @media (width <= 480px) {
+  .about__card {
+    margin-inline: -8px;
+    padding-inline: 14px;
+  }
+
   .about__actions {
     gap: 6px;
   }
 
   .about__button {
     min-height: 54px;
-    padding: 0 15px 9px;
+    padding: 0 11px 9px;
     border-image-width: 21px 22px 25px;
-    font-size: 17px;
+    font-size: 16px;
   }
 }

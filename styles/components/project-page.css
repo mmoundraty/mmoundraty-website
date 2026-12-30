@@ -1,9 +1,6 @@
 /*
- * The two pages of an open project: the intro and features on the left, the
- * pictures and facts on the right.
- *
- * Below 960px both pages dissolve (`display: contents`) and `order` lines their
- * parts up in one column: intro, pictures, features, facts.
+ * The two pages of the open book: the list of projects on the left, and the one
+ * that is picked on the right. Below 960px the right page moves under the left.
  */
 
 .project-page {
@@ -12,11 +9,11 @@
 }
 
 .project-page--left {
-  padding: 32px 50px 28px 28px;
+  padding: 26px 42px 22px 26px;
 }
 
 .project-page--right {
-  padding: 32px 30px 28px 48px;
+  padding: 26px 26px 22px 40px;
 }
 
 .project-page--turning {
@@ -30,35 +27,38 @@
   }
 }
 
-.project-media {
-  margin-bottom: 18px;
+.project-page__title {
+  font: 700 clamp(29px, 2.7vw, 38px) / 1.1 var(--font-title);
 }
 
-.project-diagram {
-  width: 100%;
-  margin-top: 24px;
+.project-page__note {
+  margin-top: 8px;
+  color: var(--color-ink-soft);
+  font-size: 18px;
 }
 
-.project-facts {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+.project-page__description {
+  margin-block: 6px 12px;
+  color: var(--color-ink-soft);
+  line-height: 1.5;
 }
 
-.project-facts__list {
-  gap: 15px;
-  margin-bottom: auto;
+.project-page__facts {
+  gap: 6px;
+  margin-block: auto;
+  padding-top: 10px;
+  font-size: 16px;
 }
 
 .project-links {
   display: flex;
   gap: 12px;
-  margin-top: 18px;
+  padding-top: 14px;
 }
 
 .project-links__button {
   flex: 1;
-  min-height: 68px;
+  min-height: 62px;
   padding-inline: 14px;
   font-size: 22px;
 }
@@ -66,56 +66,22 @@
 /* Two buttons side by side need smaller lettering, and the main one more room. */
 .project-links__button:not(:only-child) {
   padding-inline: 8px;
-  font-size: 19.5px;
+  font-size: 18.5px;
 }
 
 .project-links__button + .project-links__button {
   flex: 0.8;
 }
 
-/* Only needed when the tabs are out of sight, at the top of a long column. */
-.project-next {
-  display: none;
-}
-
 @media (width < 960px) {
   .project-page {
-    display: contents;
+    padding: 0;
   }
 
-  .project-intro {
-    order: 1;
-  }
-
-  .project-media {
-    order: 2;
-    margin: 10px 0 0;
-  }
-
-  .project-diagram {
-    margin-top: 0;
-  }
-
-  .feature-list {
-    order: 3;
-    margin: 22px 0 24px;
-  }
-
-  .project-facts {
-    order: 4;
-  }
-
-  .project-facts__list {
-    gap: 9px;
-  }
-
-  .project-next {
-    display: block;
-    min-height: 44px;
-    margin: 14px auto 0;
-    font-weight: 800;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .project-page--right {
+    margin-top: 20px;
+    padding-top: 22px;
+    border-top: 3px dashed var(--color-dashed-line);
   }
 }
 

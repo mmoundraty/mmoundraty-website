@@ -7,69 +7,45 @@ export const bentoHouse = {
   id: 'bento-house',
   name: 'Bento House',
   summary: 'Cook, pack and serve bento in your own Japanese restaurant.',
-  sticker: 'assets/stickers/shop.svg',
   icon: `${folder}/icon.svg`,
 
-  features: [
+  description:
+    'A restaurant builder on Roblox. Players cook to order, pack each bento box and spend what they earn on recipes, staff and better gear.',
+
+  pictures: [
     {
-      name: 'Cook to order',
-      description:
-        "Chop, grill and fry at stations around the kitchen. The rice cooker calls out when it's ready.",
-      icon: `${folder}/feature-cook.svg`,
-      picture: {
-        src: `${folder}/kitchen.webp`,
-        alt: 'The Bento House kitchen, with the chef behind a long counter',
-        caption: 'The kitchen',
-      },
+      src: `${folder}/your-own-restaurant.webp`,
+      alt: 'A chef in a Santa hat holding a bento box outside a snowy shop, under the words: Your own restaurant!',
+      caption: 'The Xmas update',
     },
     {
-      name: 'Pack and serve',
-      description: "Take a customer's order, build the bento box and hand it over to earn money.",
-      icon: `${folder}/feature-serve.svg`,
-      picture: {
-        src: `${folder}/taking-an-order.webp`,
-        alt: 'A customer at the counter with a speech bubble: I told my friends about your shop!',
-        caption: 'Taking an order',
-      },
+      src: `${folder}/loading-screen.webp`,
+      alt: 'A teal and red roller shutter with Bento House painted on it and a wooden sign',
+      caption: 'The loading screen',
     },
     {
-      name: 'Upgrade your gear',
-      description: 'Better gear holds more, cooks faster and keeps food perfect for longer.',
-      icon: `${folder}/feature-upgrade.svg`,
-      picture: {
-        src: `${folder}/grill-upgrade.webp`,
-        alt: 'A small konro grill turning into a long binchotan grill',
-        caption: 'Konro grill to binchotan grill',
-        isDrawing: true,
-      },
+      src: `${folder}/cookbook-menu.webp`,
+      alt: 'An open cookbook. Kitchen gear on the left page, grill upgrade stats on the right',
+      caption: 'The cookbook menu',
     },
     {
-      name: 'Grow the shop',
-      description: 'Unlock recipes, hire staff and decorate, all from one hand-drawn cookbook.',
-      icon: `${folder}/feature-grow.svg`,
-      picture: {
-        src: `${folder}/cookbook-menu.webp`,
-        alt: 'An open cookbook. Kitchen gear on the left page, grill upgrade stats on the right',
-        caption: 'The cookbook menu',
-      },
+      src: `${folder}/chopping.webp`,
+      alt: 'A knife beside raw chicken on a cutting board, with a line that shows where to chop',
+      caption: 'Chopping ingredients',
     },
     {
-      name: 'Open for business',
-      description:
-        'Even the loading screen is part of the shop: its own shutter, with a door sign.',
-      icon: `${folder}/feature-open.svg`,
-      picture: {
-        src: `${folder}/loading-screen.webp`,
-        alt: 'A teal and red roller shutter with Bento House painted on it and a wooden sign',
-        caption: 'The loading screen',
-      },
+      src: `${folder}/kitchen.webp`,
+      alt: 'The chef behind the counter of a warm wooden kitchen, with an order for a vegetarian bento on screen',
+      caption: 'The kitchen',
     },
   ],
 
+  // From the game's Roblox page on December 29, 2026.
   facts: [
-    { label: 'Type', value: 'Restaurant builder' },
-    { label: 'Where', value: 'Roblox' },
-    { label: 'On now', value: 'Xmas update' },
+    { label: 'Visits', value: '74,000+' },
+    { label: 'Favorites', value: '1,900' },
+    { label: 'Rating', value: '94% positive' },
+    { label: 'Built with', value: 'Lua, Roblox Studio' },
   ],
 
   links: [{ text: 'Play on Roblox', url: profile.links.bentoHouse }],

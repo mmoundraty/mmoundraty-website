@@ -1,0 +1,69 @@
+/* The projects of a category, on the left page. Picking one opens it on the right. */
+
+.project-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.project-option {
+  --option-icon-size: 92px;
+
+  display: grid;
+  grid-template-columns: var(--option-icon-size) 1fr;
+  column-gap: 20px;
+  width: 100%;
+  padding: 10px 0;
+  text-align: left;
+}
+
+.project-option__icon {
+  position: relative;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+
+.project-option__icon img {
+  position: relative;
+  width: 100%;
+  transition:
+    rotate 0.18s,
+    scale 0.18s;
+}
+
+/* The gold brush mark behind the project that is open. */
+.project-option__icon::before {
+  position: absolute;
+  inset: -9% -8%;
+  background: url('../../assets/ui/gold-highlight.svg') center / 100% 100% no-repeat;
+  content: '';
+  opacity: 0;
+}
+
+.project-option[aria-current='true'] .project-option__icon::before {
+  opacity: 1;
+}
+
+.project-option:hover .project-option__icon img {
+  rotate: -4deg;
+  scale: 1.05;
+}
+
+.project-option__name {
+  align-self: end;
+  font: 800 20px / 1.25 var(--font-body);
+}
+
+.project-option__summary {
+  align-self: start;
+  color: var(--color-ink-soft);
+  font: 500 15.5px / 1.42 var(--font-body);
+}
+
+@media (width <= 480px) {
+  .project-option {
+    --option-icon-size: 70px;
+
+    column-gap: 15px;
+  }
+}

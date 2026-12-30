@@ -5,46 +5,25 @@ export const spellDetection = {
   id: 'spell-detection',
   name: 'Spell detection',
   summary: 'Wave the wand or say the spell, and real hardware reacts.',
-  sticker: 'assets/stickers/wand.svg',
   icon: `${folder}/icon.svg`,
 
-  features: [
+  description:
+    'An edge AI system that runs computer vision and speech recognition on a phone, with no cloud. An Arduino answers in under a second with a servo, LEDs and an LED matrix.',
+
+  pictures: [
     {
-      name: 'Sees and hears spells',
-      description:
-        'Computer vision and speech recognition run on a Galaxy S25 Ultra, with no cloud involved.',
-      icon: `${folder}/feature-phone.svg`,
-    },
-    {
-      name: 'MQTT pipeline',
-      description:
-        'The phone publishes each spell to a broker, so sensing and hardware stay separate and fast.',
-      icon: `${folder}/feature-pipeline.svg`,
-    },
-    {
-      name: 'Live dashboard',
-      description:
-        'A Python and Flask page streams each spell, its confidence score and the hardware state.',
-      icon: `${folder}/feature-dashboard.svg`,
-    },
-    {
-      name: 'Real hardware',
-      description:
-        'An Arduino UNO Q answers in under a second with a servo, LEDs and an LED matrix.',
-      icon: `${folder}/feature-hardware.svg`,
+      src: `${folder}/diagram.svg`,
+      alt: 'Drawing of a wand, a phone spotting the spell, and a circuit board lighting up in reply',
+      caption: 'From the wand to the hardware',
+      isDrawing: true,
     },
   ],
 
-  diagram: {
-    src: `${folder}/diagram.svg`,
-    alt: 'Drawing of a wand, a phone spotting the spell, and a circuit board lighting up in reply',
-  },
-
   facts: [
-    { label: 'Made at', value: 'Qualcomm Multiverse Hackathon' },
-    { label: 'When', value: 'April 2026' },
     { label: 'My part', value: 'MQTT pipeline, live dashboard' },
     { label: 'Built with', value: 'Python, Flask, Kotlin, MQTT' },
+    { label: 'Made at', value: 'Qualcomm Multiverse Hackathon' },
+    { label: 'When', value: 'April 2026' },
   ],
 
   links: [

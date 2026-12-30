@@ -30,8 +30,7 @@
 /* Projects */
 @import url('./components/project-book.css') layer(components);
 @import url('./components/project-tab.css') layer(components);
-@import url('./components/project-intro.css') layer(components);
-@import url('./components/feature-list.css') layer(components);
+@import url('./components/project-list.css') layer(components);
 @import url('./components/picture-gallery.css') layer(components);
 @import url('./components/project-page.css') layer(components);
 
@@ -42,7 +41,7 @@
 /* Skills */
 @import url('./components/bento-box.css') layer(components);
 @import url('./components/order-slip.css') layer(components);
-@import url('./components/skill-checklist.css') layer(components);
+@import url('./components/skill-list.css') layer(components);
 
 /* Footer */
 @import url('./components/footer-links.css') layer(components);

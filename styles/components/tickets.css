@@ -5,7 +5,7 @@
   grid-template-columns: repeat(3, 1fr);
   align-items: start;
   gap: clamp(22px, 2.8vw, 40px);
-  padding-top: 28px;
+  padding-top: 8px;
 }
 
 .ticket {

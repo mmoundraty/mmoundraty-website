@@ -1,5 +1,6 @@
 /**
- * The two pages of an open project. This file only describes the markup;
+ * The two pages of the open book: the projects of a category on the left, and
+ * the one that is picked on the right. This file only describes the markup;
  * project-book.js makes it respond.
  */
 
@@ -9,68 +10,47 @@ import { pictureGallery } from './picture-gallery.js';
 
 /**
  * @typedef {import('../../content/projects/index.js').Project} Project
- * @typedef {import('../../content/projects/index.js').Picture} Picture
+ * @typedef {import('../utils/book-pages.js').BookPage} BookPage
  */
 
-/**
- * The gallery pictures of a project, in the order of the features they belong to.
- *
- * @param {Project} project
- * @returns {Picture[]}
- */
-export function projectPictures({ features }) {
-  return features.map(({ picture }) => picture).filter(Boolean);
-}
-
-function projectIntro({ icon, name, summary }) {
+function projectOption({ id, icon, name, summary }, openProject) {
   return html`
-    <div class="project-intro">
-      <img class="project-intro__icon" src="${icon}" alt="" width="200" height="180" />
-      <h3 class="project-intro__name">${name}</h3>
-      <p class="project-intro__summary handwritten">${summary}</p>
-    </div>
+    <li>
+      <button
+        class="project-option"
+        type="button"
+        data-project="${id}"
+        aria-current="${id === openProject.id}"
+      >
+        <span class="project-option__icon">
+          <img src="${icon}" alt="" width="200" height="180" />
+        </span>
+        <b class="project-option__name">${name}</b>
+        <small class="project-option__summary">${summary}</small>
+      </button>
+    </li>
   `;
 }
 
-/** A feature with a picture is a button that shows it. The others are plain text. */
-function projectFeature({ icon, name, description, picture }, pictures) {
-  const content = html`
-    <span class="feature__icon"><img src="${icon}" alt="" width="200" height="180" /></span>
-    <b class="feature__name">${name}</b>
-    <small class="feature__description">${description}</small>
-  `;
-
-  if (!picture) return html`<div class="feature">${content}</div>`;
-
-  const pictureIndex = pictures.indexOf(picture);
+function projectList(projects, openProject) {
   return html`
-    <button
-      class="feature"
-      type="button"
-      data-picture="${pictureIndex}"
-      aria-pressed="${pictureIndex === 0}"
-    >
-      ${content}
-    </button>
+    <ul class="project-list">
+      ${projects.map((project) => projectOption(project, openProject))}
+    </ul>
   `;
 }
 
-function projectMedia({ diagram }, pictures) {
-  if (pictures.length > 0) return pictureGallery(pictures);
+/** A link without an address is a placeholder. */
+function projectLink({ text, url }, isMain) {
+  if (!url) {
+    return html`
+      <button class="project-links__button button button--cream" type="button" disabled>
+        ${text}
+      </button>
+    `;
+  }
 
-  return html`
-    <img
-      class="project-diagram"
-      src="${diagram.src}"
-      alt="${diagram.alt}"
-      width="560"
-      height="300"
-    />
-  `;
-}
-
-function projectLink({ text, url }, index) {
-  const color = index === 0 ? '' : 'button--cream';
+  const color = isMain ? '' : 'button--cream';
   return html`
     <a class="project-links__button button ${color}" href="${url}" target="_blank" rel="noopener">
       ${text}
@@ -78,35 +58,32 @@ function projectLink({ text, url }, index) {
   `;
 }
 
-function nextButton({ name }) {
-  return html`<button class="project-next" type="button">Next: ${name}</button>`;
-}
-
-/**
- * @param {Project} project
- * @param {object} options
- * @param {Project | null} options.nextProject  Null when this is the only project.
- * @param {boolean} options.isTurning  Plays the page-turn animation.
- */
-export function projectPages(project, { nextProject, isTurning }) {
-  const pictures = projectPictures(project);
-  const turning = isTurning ? 'project-page--turning' : '';
+/** @param {Project} project */
+function projectDetails({ name, description, pictures, facts, links }) {
+  const mainLink = links.find(({ url }) => url);
 
   return html`
-    <div class="project-page project-page--left ${turning}">
-      ${projectIntro(project)}
-      <div class="feature-list">
-        ${project.features.map((feature) => projectFeature(feature, pictures))}
-      </div>
+    <div class="project-page project-page--right">
+      <h4 class="project-page__title">${name}</h4>
+      <p class="project-page__description">${description}</p>
+      ${pictureGallery(pictures)}
+      <dl class="project-page__facts detail-list">${detailRows(facts)}</dl>
+      <div class="project-links">${links.map((link) => projectLink(link, link === mainLink))}</div>
     </div>
+  `;
+}
 
-    <div class="project-page project-page--right ${turning}">
-      <div class="project-media">${projectMedia(project, pictures)}</div>
-      <div class="project-facts">
-        <dl class="project-facts__list detail-list">${detailRows(project.facts)}</dl>
-        <div class="project-links">${project.links.map(projectLink)}</div>
-        ${nextProject ? nextButton(nextProject) : ''}
-      </div>
+/** @param {BookPage} page */
+export function projectPages({ category, project }) {
+  return html`
+    <div class="project-page project-page--left">
+      <h3 class="project-page__title">${category.name}</h3>
+      ${
+        project
+          ? projectList(category.projects, project)
+          : html`<p class="project-page__note handwritten">Projects coming soon.</p>`
+      }
     </div>
+    ${project ? projectDetails(project) : ''}
   `;
 }

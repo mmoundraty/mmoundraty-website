@@ -1,4 +1,4 @@
-/* The paper slip that holds the skill checklist. */
+/* The paper slip that holds the menu of skills. */
 
 .order-slip {
   --ink-box-fill: var(--color-paper);

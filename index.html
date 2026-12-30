@@ -30,7 +30,7 @@
     What you see here for those is only a placeholder until the script runs.
   -->
   <body>
-    <a class="skip-link" href="#work">Skip to my work</a>
+    <a class="skip-link" href="#projects">Skip to my projects</a>
 
     <!-- A wooden beam. On small screens its links drop to the bottom edge. -->
     <header class="site-header">
@@ -57,7 +57,7 @@
             />
             About
           </a>
-          <a class="site-nav__link" href="#work">
+          <a class="site-nav__link" href="#projects">
             <img
               class="site-nav__icon"
               src="assets/stickers/cookbook.svg"
@@ -65,7 +65,7 @@
               width="80"
               height="80"
             />
-            Work
+            Projects
           </a>
           <a class="site-nav__link" href="#experience">
             <img
@@ -144,7 +144,7 @@
     </div>
 
     <main id="top">
-      <!-- Behind the red curtain. The words come from content/profile.js. -->
+      <!-- The view behind the shutter. The words come from content/profile.js. -->
       <section class="about" id="about" aria-labelledby="about-title">
         <div class="about__layout container">
           <figure class="about__photo">
@@ -160,14 +160,14 @@
             </div>
           </figure>
 
-          <div>
+          <div class="about__card ink-box">
             <p class="about__intro handwritten">About Me</p>
             <h1 class="section-title" id="about-title" data-text="name">Mitchell Moundraty</h1>
             <p class="about__role" data-text="role">Software Engineer</p>
             <div class="about__bio"></div>
-            <dl class="about__facts detail-list detail-list--on-red"></dl>
+            <dl class="about__facts detail-list"></dl>
             <div class="about__actions">
-              <a class="about__button button" href="#work">See my work</a>
+              <a class="about__button button" href="#projects">See my projects</a>
               <a
                 class="about__button button button--cream"
                 data-link="resume"
@@ -196,26 +196,26 @@
       </section>
 
       <!-- The cookbook. Its tabs and pages come from content/projects. -->
-      <section class="projects" id="work" aria-labelledby="projects-title">
+      <section class="projects" id="projects" aria-labelledby="projects-title">
         <img
-          class="projects__lamp projects__lamp--left"
-          src="assets/kitchen/lamp.svg"
+          class="projects__lantern projects__lantern--left"
+          src="assets/work/lantern.webp"
           alt=""
-          width="200"
-          height="240"
+          width="220"
+          height="330"
         />
         <img
-          class="projects__lamp projects__lamp--right"
-          src="assets/kitchen/lamp.svg"
+          class="projects__lantern projects__lantern--right"
+          src="assets/work/lantern.webp"
           alt=""
-          width="200"
-          height="240"
+          width="220"
+          height="330"
         />
 
-        <div class="container">
+        <div class="projects__layout container">
           <div class="projects__header">
-            <h2 class="section-title" id="projects-title">My work</h2>
-            <p class="projects__hint handwritten">Pick a tab to open a project.</p>
+            <h2 class="section-title" id="projects-title">My projects</h2>
+            <p class="projects__hint handwritten">Pick a tab to see that kind of project.</p>
             <a
               class="projects__github price-tag"
               data-link="github"
@@ -227,7 +227,7 @@
           </div>
 
           <div class="project-book">
-            <div class="project-book__tabs" role="tablist" aria-label="Projects"></div>
+            <div class="project-book__tabs" role="tablist" aria-label="Kinds of projects"></div>
             <div class="project-book__cover">
               <div class="project-book__pages" id="project-pages" role="tabpanel"></div>
               <img
@@ -262,21 +262,19 @@
         <ul class="ticket-list container"></ul>
       </section>
 
-      <!-- A bento box of skills, beside a slip that lists what is in it. -->
+      <!-- A bento box of skills that lead to the work, beside a menu of the tools. -->
       <section class="skills" id="skills" aria-labelledby="skills-title">
         <div class="skills__layout container">
           <div>
             <h2 class="section-title" id="skills-title">My skills</h2>
-            <p class="skills__text">
-              Every compartment is packed. Tap one to take it out or put it back.
-            </p>
-            <div class="bento-box" aria-hidden="true"></div>
+            <p class="skills__text">Pick a dish to see where I used it.</p>
+            <div class="bento-box"></div>
             <img
               class="skills__chopsticks"
-              src="assets/ui/chopsticks.svg"
+              src="assets/bento/chopsticks.webp"
               alt=""
-              width="420"
-              height="60"
+              width="440"
+              height="92"
             />
             <p class="skills__text skills__text--strong" id="contact">
               Want to get in touch?
@@ -289,8 +287,8 @@
           <div class="order-slip ink-box">
             <img class="clothespin" src="assets/ui/clothespin.svg" alt="" />
 
-            <h3 class="order-slip__title">In the box</h3>
-            <div class="skill-checklist"></div>
+            <h3 class="order-slip__title">On the menu</h3>
+            <ul class="skill-list"></ul>
           </div>
         </div>
       </section>

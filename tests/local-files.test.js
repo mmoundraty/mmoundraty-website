@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import { footerLinks } from '../content/footer-links.js';
 import { photos } from '../content/photos.js';
 import { profile } from '../content/profile.js';
-import { projects } from '../content/projects/index.js';
+import { categories } from '../content/projects/index.js';
 import { skills } from '../content/skills.js';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -27,7 +27,7 @@ function assertExists(path, usedBy) {
 }
 
 test('pictures and documents named in the content exist', () => {
-  const content = JSON.stringify({ footerLinks, photos, profile, projects, skills });
+  const content = JSON.stringify({ footerLinks, photos, profile, categories, skills });
 
   for (const [path] of content.matchAll(/assets\/[^"]+/g)) assertExists(path, 'content');
 });

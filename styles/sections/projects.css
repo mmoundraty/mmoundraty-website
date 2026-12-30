@@ -1,47 +1,62 @@
-/* The wave wallpaper, with two lamps that light it from above. */
+/*
+ * The cookbook corner: a painted wall with a bookcase on each side, two paper
+ * lanterns, and a counter for the book to stand on.
+ */
 
 .projects {
-  --lamp-glow: rgb(255 196 104 / 30%), rgb(240 150 60 / 10%) 55%, transparent;
+  /* Slides the bookcases off screen as the space beside the book runs out, and hides the last sliver. */
+  --bookcase-inset: min(50vw - 856px, (100vw - 1180px) * 10);
+  --counter-width: max(1920px, 100vw);
+  --counter-height: calc(var(--counter-width) * 0.0625);
 
   position: relative;
-  padding-top: clamp(40px, 5vw, 66px);
-  padding-bottom: clamp(56px, 7vw, 96px);
+  padding-top: 18px;
+  padding-bottom: calc(var(--counter-height) * 0.72);
   overflow: clip;
   border-top: 16px solid #54301f;
   background:
-    radial-gradient(400px 300px at 66% 190px, var(--lamp-glow)),
-    radial-gradient(400px 300px at 88% 160px, var(--lamp-glow)),
-    linear-gradient(transparent 60%, rgb(8 9 20 / 55%)),
-    url('../../assets/kitchen/wave-wallpaper.svg');
+    /* shade from the counter above */
+    linear-gradient(rgb(28 20 10 / 45%), transparent 90px),
+    url('../../assets/work/counter.webp') center bottom / var(--counter-width) auto no-repeat,
+    url('../../assets/work/shelf-left.webp') left var(--bookcase-inset) bottom
+      calc(var(--counter-height) - 20px) / 300px auto no-repeat,
+    url('../../assets/work/shelf-right.webp') right var(--bookcase-inset) bottom
+      calc(var(--counter-height) - 20px) / 300px auto no-repeat,
+    url('../../assets/work/wall.webp') center / cover,
+    #6c6c48;
   box-shadow: inset 0 4px 0 #2b1811;
   color: var(--color-cream);
 }
 
-.projects__lamp {
+/* A little narrower than the other sections, so the book and bookcases sit close together. */
+.projects__layout {
+  width: min(1182px, 100%);
+}
+
+.projects__lantern {
   position: absolute;
-  width: clamp(120px, 15vw, 200px);
+  top: -12px;
+  width: 146px;
   translate: -50% 0;
 }
 
-.projects__lamp--left {
-  top: -4px;
-  left: 66%;
+.projects__lantern--left {
+  left: calc(50% + 40px);
 }
 
-.projects__lamp--right {
-  top: -30px;
-  left: 88%;
+.projects__lantern--right {
+  left: calc(50% + 185px);
+  width: 114px;
 }
 
 .projects__header {
   position: relative;
   z-index: 2;
-  padding-block: clamp(56px, 7vw, 92px) clamp(30px, 3.4vw, 48px);
+  padding-block: clamp(40px, 3.6vw, 56px) clamp(26px, 2.4vw, 36px);
 }
 
 .projects__hint {
   margin-top: 10px;
-  color: #f4dcb2;
 }
 
 /* Hangs over the top edge of the book. */
@@ -52,11 +67,12 @@
 }
 
 @media (width < 960px) {
-  .projects__lamp--left {
-    left: 60%;
+  .projects__lantern--left {
+    left: 58%;
+    width: 116px;
   }
 
-  .projects__lamp--right {
+  .projects__lantern--right {
     display: none;
   }
 
@@ -67,19 +83,17 @@
 
 @media (width < 760px) {
   .projects {
-    background:
-      radial-gradient(300px 240px at 84% 130px, var(--lamp-glow)),
-      url('../../assets/kitchen/wave-wallpaper.svg');
+    --counter-width: 1340px;
   }
 
-  .projects__lamp--left {
-    top: -60px;
-    left: 84%;
+  .projects__lantern--left {
+    left: 86%;
+    width: 96px;
   }
 
-  /* Keeps the text clear of the lamp. */
+  /* Keeps the text clear of the lantern. */
   .projects__header {
-    padding-right: 120px;
+    padding-right: 90px;
   }
 
   .projects__github {

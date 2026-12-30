@@ -15,11 +15,6 @@
   gap: 9px;
 }
 
-.detail-list--on-red {
-  --detail-value-color: var(--color-cream);
-  --detail-dot-color: #e7b39c;
-}
-
 .detail-list__row {
   display: grid;
   grid-template-columns: fit-content(var(--detail-label-width)) minmax(36px, 1fr) auto;

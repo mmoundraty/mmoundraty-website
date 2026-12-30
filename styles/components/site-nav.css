@@ -2,6 +2,7 @@
 
 .site-nav {
   display: flex;
+  flex: none;
   gap: 6px;
 }
 
@@ -31,6 +32,22 @@
 .site-nav__link:hover .site-nav__icon {
   rotate: -8deg;
   scale: 1.1;
+}
+
+@media (width < 1080px) {
+  .site-nav {
+    gap: 2px;
+  }
+
+  .site-nav__link {
+    gap: 5px;
+    padding: 0 8px 0 5px;
+    font-size: 17px;
+  }
+
+  .site-nav__icon {
+    width: 30px;
+  }
 }
 
 @media (width < 900px) {

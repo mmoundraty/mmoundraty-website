@@ -21,10 +21,16 @@
   border-image-source: url('../../assets/ui/button-cream.webp');
 }
 
-.button:hover {
+.button:disabled {
+  opacity: 0.7;
+}
+
+.button:hover:enabled,
+.button:any-link:hover {
   filter: brightness(1.05) saturate(1.08);
 }
 
-.button:active {
+.button:active:enabled,
+.button:any-link:active {
   transform: translateY(3px);
 }

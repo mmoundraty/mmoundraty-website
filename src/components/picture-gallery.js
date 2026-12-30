@@ -31,6 +31,16 @@ function dotButton(picture, index) {
   `;
 }
 
+function controls(pictures) {
+  return html`
+    <div class="picture-gallery__controls">
+      ${arrowButton({ direction: -1, label: 'Previous picture', path: CHEVRON_LEFT })}
+      ${pictures.map(dotButton)}
+      ${arrowButton({ direction: 1, label: 'Next picture', path: CHEVRON_RIGHT })}
+    </div>
+  `;
+}
+
 function pictureSlide({ src, alt, isDrawing }) {
   const drawingClass = isDrawing ? 'picture-gallery__picture--drawing' : '';
   return html`
@@ -48,11 +58,7 @@ function pictureSlide({ src, alt, isDrawing }) {
 export function pictureGallery(pictures) {
   return html`
     <div class="picture-gallery">
-      <div class="picture-gallery__controls">
-        ${arrowButton({ direction: -1, label: 'Previous picture', path: CHEVRON_LEFT })}
-        ${pictures.map(dotButton)}
-        ${arrowButton({ direction: 1, label: 'Next picture', path: CHEVRON_RIGHT })}
-      </div>
+      ${pictures.length > 1 ? controls(pictures) : ''}
       <div class="photo-frame ink-box">
         <div class="picture-gallery__track" tabindex="0" role="group" aria-label="Pictures">
           ${pictures.map(pictureSlide)}
@@ -67,11 +73,9 @@ export function pictureGallery(pictures) {
  * Makes a gallery on the page respond to clicks, swipes and arrow keys.
  *
  * @param {HTMLElement} gallery
- * @param {object} options
- * @param {import('../../content/projects/index.js').Picture[]} options.pictures
- * @param {(index: number) => void} options.onChange  Called while pictures slide past.
+ * @param {import('../../content/projects/index.js').Picture[]} pictures
  */
-export function activatePictureGallery(gallery, { pictures, onChange }) {
+export function activatePictureGallery(gallery, pictures) {
   const track = find('.picture-gallery__track', gallery);
   const caption = find('.picture-gallery__caption', gallery);
   const dots = findAll('.picture-gallery__dot', gallery);
@@ -89,13 +93,16 @@ export function activatePictureGallery(gallery, { pictures, onChange }) {
     return clampIndex(Math.round(track.scrollLeft / distanceBetweenPictures()));
   }
 
+  /** Slides to a neighbor, but goes straight to anything further away. */
   function show(index) {
-    const left = clampIndex(index) * distanceBetweenPictures();
-    track.scrollTo({ left, behavior: scrollBehavior });
+    const left = index * distanceBetweenPictures();
+    const isNeighbor = Math.abs(index - currentIndex()) <= 1;
+    track.scrollTo({ left, behavior: isNeighbor ? scrollBehavior : 'instant' });
   }
 
+  /** Goes round: the last picture leads to the first, and the first to the last. */
   function step(direction) {
-    show(currentIndex() + direction);
+    show((currentIndex() + direction + pictures.length) % pictures.length);
   }
 
   track.addEventListener(
@@ -104,7 +111,6 @@ export function activatePictureGallery(gallery, { pictures, onChange }) {
       const index = currentIndex();
       caption.textContent = pictures[index].caption;
       dots.forEach((dot, dotIndex) => dot.setAttribute('aria-pressed', dotIndex === index));
-      onChange(index);
     },
     { passive: true },
   );
@@ -120,6 +126,4 @@ export function activatePictureGallery(gallery, { pictures, onChange }) {
   for (const arrow of findAll('.picture-gallery__arrow', gallery)) {
     arrow.addEventListener('click', () => step(Number(arrow.dataset.direction)));
   }
-
-  return { show };
 }

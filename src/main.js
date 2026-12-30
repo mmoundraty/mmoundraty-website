@@ -4,7 +4,7 @@ import { footerLinks } from '../content/footer-links.js';
 import { jobs } from '../content/jobs.js';
 import { photos } from '../content/photos.js';
 import { profile } from '../content/profile.js';
-import { projects } from '../content/projects/index.js';
+import { categories } from '../content/projects/index.js';
 import { skills } from '../content/skills.js';
 
 import { renderAbout } from './components/about.js';
@@ -16,7 +16,7 @@ import { renderProfileText } from './components/profile-text.js';
 import { createProjectBook } from './components/project-book.js';
 import { createScrollProgress } from './components/scroll-progress.js';
 import { highlightCurrentSection } from './components/section-highlight.js';
-import { createSkillPicker } from './components/skill-picker.js';
+import { renderSkillMenu } from './components/skill-menu.js';
 import { renderTickets } from './components/tickets.js';
 import { find, findAll } from './utils/dom.js';
 
@@ -30,6 +30,6 @@ find('#current-year').textContent = new Date().getFullYear();
 createHero(find('.hero'), profile);
 createScrollProgress(find('.scroll-progress'));
 highlightCurrentSection(findAll('.site-nav__link'), findAll('main > section'));
-createProjectBook(find('.project-book'), projects);
+createProjectBook(find('.project-book'), categories);
 createPhotoStrip(find('.photo-strip'), photos);
-createSkillPicker(find('.skills'), skills);
+renderSkillMenu(find('.skills'), skills);

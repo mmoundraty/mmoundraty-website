@@ -1,12 +1,12 @@
 /*
- * The cookbook that holds the projects. It has a tab for each project down the
+ * The cookbook that holds the projects. It has a tab for each category down the
  * left side and an open project across two pages.
  *
  * Below 960px the tabs move to the top and the two pages become one column.
  */
 
 .project-book {
-  --tabs-width: 102px;
+  --tabs-width: 112px;
   --cover-edge: 72px;
   --focus-color: var(--focus-color-on-light);
 
@@ -18,10 +18,10 @@
 
 .project-book__tabs {
   position: absolute;
-  top: 46px;
+  top: 36px;
   right: 100%;
   display: grid;
-  gap: 14px;
+  gap: 10px;
   width: var(--tabs-width);
 }
 
@@ -51,7 +51,7 @@
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 690px;
+  min-height: 706px;
   border-radius: 12px;
   background: var(--color-page) url('../../assets/ui/paper-texture.webp');
 }
@@ -105,7 +105,7 @@
     position: relative;
     top: auto;
     right: auto;
-    grid-template-columns: repeat(var(--tab-count), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--tab-count), minmax(min-content, 1fr));
     align-items: end;
     gap: 6px;
     width: auto;
